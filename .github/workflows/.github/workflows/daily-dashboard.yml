@@ -1,0 +1,14 @@
+name: Daily Dashboard
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send dashboard trigger
+        run: |
+          curl -X POST https://webhook.botpress.cloud/0d768782-737a-4ab9-9884-ec1a16f65a31 \
+          -H "Content-Type: application/json" \
+          -d '{"text":"DASHBOARD2026","type":"text"}'
