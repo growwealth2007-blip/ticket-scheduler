@@ -1,0 +1,27 @@
+name: Daily Dashboard & Report Trigger
+
+on:
+  schedule:
+    - cron: '0 12 * * *'   # 12:00 UTC = 5:30 PM IST
+  workflow_dispatch: {}
+
+jobs:
+  trigger-dashboard-and-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger DASHBOARD2026
+        run: |
+          curl -X POST "${{ secrets.BOTPRESS_WEBHOOK_URL }}" \
+            -H "Content-Type: application/json" \
+            -d '{"text":"DASHBOARD2026","type":"text"}' \
+            --fail --show-error --silent
+
+      - name: Wait between triggers
+        run: sleep 10
+
+      - name: Trigger HI2026
+        run: |
+          curl -X POST "${{ secrets.BOTPRESS_WEBHOOK_URL }}" \
+            -H "Content-Type: application/json" \
+            -d '{"text":"HI2026","type":"text"}' \
+            --fail --show-error --silent
